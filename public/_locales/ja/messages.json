@@ -90,10 +90,10 @@
     "message": "デイリーノートのパス"
   },
   "dailyNotePathPlaceholder": {
-    "message": "例: 092.Daily または raw/YYYY-MM"
+    "message": "例: 092.Daily または Journal/日記-YYYY-MM-DD.md"
   },
   "dailyNotePathHelp": {
-    "message": "YYYY / MM / DD は現在の日付に自動置換されます（例: raw/YYYY-MM → raw/2026-09）"
+    "message": "フォルダだけなら日付ファイルを追加し、.md で終わるパスならそのファイル名を使います。YYYY / MM / DD は現在の日付に自動置換されます"
   },
   "label_obsidian_host": {
     "message": "Obsidian ホスト"

@@ -59,7 +59,7 @@ macOS の場合は、ダウンロードした `.cer` ファイルをダブルク
 
 ### 5. Daily Note Path の設定
 
-Yasumaro は記録を「今日のデイリーノート」に追記します。そのため、あなたの Vault 内でデイリーノートが保存されているフォルダのパスを、Yasumaro ダッシュボードの詳細設定にある **Daily Note Path** フィールド（`obsidian_daily_path`）に入力する必要があります。Local REST API プラグイン側にこの項目はありません。
+Yasumaro は記録を「今日のデイリーノート」に追記します。従来どおりフォルダのパスを入力すると、その直下の `YYYY-MM-DD.md` に保存されます。ファイル名も指定したい場合は、`.md` で終わるノートのパスを、Yasumaro ダッシュボードの詳細設定にある **Daily Note Path** フィールド（`obsidian_daily_path`）に入力できます。Local REST API プラグイン側にこの項目はありません。
 
 Obsidian 標準の Daily Notes プラグインを使用している場合は、フォルダ名を確認してください。Obsidian 設定 → **デイリーノート** → **新規作成場所** に表示されている名前が、入力すべきフォルダ名です。たとえば `DailyNotes` フォルダを使っているなら `DailyNotes` と入力します。`Journal` や `092.Daily` のように独自のフォルダ名にしている場合はそのまま入力してください。パスは Vault ルートからの相対パスで、先頭のスラッシュ `/` は不要です。
 
@@ -70,6 +70,7 @@ Obsidian 標準の Daily Notes プラグインを使用している場合は、�
 | 年月フォルダ（`raw/2026-09/...`） | `raw/YYYY-MM` |
 | 年フォルダ（`2026/...`） | `YYYY` |
 | 固定フォルダ（`092.Daily/...`） | `092.Daily` |
+| ファイル名を指定 | `Journal/日記-YYYY-MM-DD.md` |
 
 ---
 
@@ -82,7 +83,7 @@ Chrome の Yasumaro 拡張機能アイコンを右クリックして **オプシ
 | **Obsidian API Key** | 手順3でコピーした API キー |
 | **Protocol** | `https`（デフォルト。`http` も可） |
 | **Port** | `27124`（デフォルト。`http` の場合は `27123`） |
-| **Daily Note Path** | 手順5で確認したフォルダ名（例: `DailyNotes`） |
+| **Daily Note Path** | 手順5で確認したフォルダ名（例: `DailyNotes`）、またはファイル名を含むパス |
 | **Obsidian Host** | `127.0.0.1`（デフォルト。通常は変更不要。WSL2 等で別ホストを指定する場合に入力） |
 
 > **注意**: 平文 HTTP はループバックホスト（`localhost` / `127.0.0.1` / `::1`）に対してのみ許可されます。ループバック以外のホストに HTTP で接続しようとすると設定が拒否されるため、その場合は HTTPS を使用してください。
@@ -183,7 +184,7 @@ The default settings work for most cases. Verify these default values:
 
 ### 4. Configure Daily Note Path
 
-Set the location where Yasumaro saves web page records.
+Set the location where Yasumaro saves web page records. A folder path uses the default `YYYY-MM-DD.md` filename. To choose a filename, enter a full path ending in `.md`, such as `Journal/Note-YYYY-MM-DD.md`.
 
 1. In the Yasumaro dashboard, open the advanced settings and find the **Daily Note Path** field (`obsidian_daily_path`).
 2. Enter the path to your daily notes within your Vault. The Local REST API plugin itself has no such field.
@@ -196,6 +197,7 @@ Examples:
 | `Journal` folder with date format | `Journal` |
 | `092.Daily` folder | `092.Daily` |
 | Monthly subfolder (`raw/2026-09/...`) | `raw/YYYY-MM` |
+| Custom filename | `Journal/Note-YYYY-MM-DD.md` |
 
 Match the path to your Daily Note plugin settings. If using Obsidian's built-in Daily Notes plugin, enter the folder name specified in the "New file location" setting.
 

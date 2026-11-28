@@ -89,8 +89,11 @@ const ENDPOINTS = {
     root: (baseUrl: string): string => `${baseUrl}/`,
     /** デイリーノートの読み取り・書き込み対象パス */
     dailyNote: (baseUrl: string, dailyPath: string): string => {
-        const pathSegment = dailyPath ? `${dailyPath}/` : '';
-        return `${baseUrl}/vault/${pathSegment}${buildDailyNotePath('')}.md`;
+        const configuredPath = buildDailyNotePath(dailyPath);
+        const notePath = configuredPath.toLowerCase().endsWith('.md')
+            ? configuredPath
+            : `${configuredPath ? `${configuredPath}/` : ''}${buildDailyNotePath('')}.md`;
+        return `${baseUrl}/vault/${notePath}`;
     },
 } as const;
 

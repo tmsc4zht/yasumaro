@@ -24,6 +24,11 @@ describe('buildDailyNotePath', () => {
     expect(result).toBe('092.Daily/2026-02-04');
   });
 
+  it('should build a custom daily note filename', () => {
+    const result = buildDailyNotePath('Journal/日記-YYYY-MM-DD.md');
+    expect(result).toBe('Journal/日記-2026-02-04.md');
+  });
+
   it('should handle empty path', () => {
     const result = buildDailyNotePath('');
     expect(result).toBe('2026-02-04');

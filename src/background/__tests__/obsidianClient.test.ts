@@ -50,7 +50,9 @@ vi.mock('../../utils/storage/savedUrlRepository.js');
 vi.mock('../../utils/storage/domainFilterCache.js');
 vi.mock('../../utils/storage/quota.js');
 vi.mock('../../utils/dailyNotePathBuilder.js', () => ({
-  buildDailyNotePath: vi.fn((pathRaw) => '2026-02-07')
+  buildDailyNotePath: vi.fn((pathRaw: string) => pathRaw.toLowerCase().endsWith('.md')
+    ? pathRaw.replace('YYYY-MM-DD', '2026-02-07')
+    : '2026-02-07')
 }));
 vi.mock('../noteSectionEditor.js', () => ({
   NoteSectionEditor: {
@@ -941,6 +943,31 @@ describe('ObsidianClient: connection check retry policy', () => {
       }
       // GET/PUTとも同一URLに対して行われる
       expect(calledUrls[0]).toBe(calledUrls[1]);
+    });
+
+    it('uses a configured markdown filename instead of appending the fixed date filename', async () => {
+      mockGetSettings.mockResolvedValue({
+        OBSIDIAN_API_KEY: 'test_key',
+        OBSIDIAN_PROTOCOL: 'https',
+        OBSIDIAN_PORT: '27124',
+        OBSIDIAN_HOST: '127.0.0.1',
+        OBSIDIAN_DAILY_PATH: 'daily-notes/日記-YYYY-MM-DD.md'
+      });
+
+      const calledUrls: string[] = [];
+      fetchMock().mockImplementation((url, options) => {
+        calledUrls.push(url);
+        if (options.method === 'GET') {
+          return Promise.resolve({ ok: true, text: () => Promise.resolve('') });
+        }
+        return Promise.resolve({ ok: true });
+      });
+
+      await obsidianClient.appendToDailyNote('content');
+
+      expect(calledUrls).toHaveLength(2);
+      expect(calledUrls[0]).toBe('https://127.0.0.1:27124/vault/daily-notes/日記-2026-02-07.md');
+      expect(calledUrls[1]).toBe(calledUrls[0]);
     });
 
     it('requests the root URL via ENDPOINTS.root() in testConnection()', async () => {

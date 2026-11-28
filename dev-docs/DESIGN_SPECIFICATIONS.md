@@ -302,7 +302,8 @@ Uses placeholder substitution with `buildDailyNotePath()`:
 - `MM`: 2-digit month (01-12)
 - `DD`: 2-digit day (01-31)
 - `YYYY-MM-DD`: Full date string
-- **Default Path**: `{YYYY}-{MM}-{DD}.md`
+- **Default Path**: `{YYYY}-{MM}-{DD}.md` when the setting contains a folder
+- **Custom Filename**: A setting ending in `.md` is treated as the complete note path, for example `Journal/Note-YYYY-MM-DD.md`
 - **Default Folder**: `092.Daily`
 
 ### 9.3 Request Behavior
