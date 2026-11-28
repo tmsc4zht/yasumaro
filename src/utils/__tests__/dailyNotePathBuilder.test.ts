@@ -24,6 +24,16 @@ describe('buildDailyNotePath', () => {
     expect(result).toBe('092.Daily/2026-02-04');
   });
 
+  it('should build a custom daily note filename', () => {
+    const result = buildDailyNotePath('Journal/日記-YYYY-MM-DD.md');
+    expect(result).toBe('Journal/日記-2026-02-04.md');
+  });
+
+  it('should build a custom filename with a suffix', () => {
+    const result = buildDailyNotePath('YYYY-MM-DD-Yasumaro.md');
+    expect(result).toBe('2026-02-04-Yasumaro.md');
+  });
+
   it('should handle empty path', () => {
     const result = buildDailyNotePath('');
     expect(result).toBe('2026-02-04');
@@ -48,6 +58,16 @@ describe('buildDailyNotePath', () => {
   it('should build path with YYYY/MM nested subfolders', () => {
     const result = buildDailyNotePath('raw/YYYY/MM');
     expect(result).toBe('raw/2026/02');
+  });
+
+  it('should build a path with YYYY/MM/DD nested subfolders', () => {
+    const result = buildDailyNotePath('Journal/YYYY/MM/DD');
+    expect(result).toBe('Journal/2026/02/04');
+  });
+
+  it('should combine YYYY/MM/DD subfolders with a custom filename', () => {
+    const result = buildDailyNotePath('Journal/YYYY/MM/DD/YYYY-MM-DD-Yasumaro.md');
+    expect(result).toBe('Journal/2026/02/04/2026-02-04-Yasumaro.md');
   });
 });
 

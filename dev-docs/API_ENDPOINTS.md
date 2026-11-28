@@ -36,7 +36,7 @@ New message types must set `protocolVersion: CURRENT_PROTOCOL_VERSION` in their 
 - **Headers**: `Content-Type: text/markdown`, `Accept: application/json` (see `BASE_HEADERS` in `obsidianClient.ts`).
 - **Timeout**: All requests use `FETCH_TIMEOUT_MS = 15000` (15s) via `fetchWithTimeout()`.
 - **Concurrency**: Writes (`appendToDailyNote`) are serialized through a single `Mutex` (`globalWriteMutex`) to avoid concurrent read-modify-write races on the same daily note.
-- **Path building**: `dailyPath` and the note filename are constructed by `buildDailyNotePath()` ([src/utils/dailyNotePathBuilder.ts](../src/utils/dailyNotePathBuilder.ts)) from the `OBSIDIAN_DAILY_PATH` setting.
+- **Path building**: `buildDailyNotePath()` ([src/utils/dailyNotePathBuilder.ts](../src/utils/dailyNotePathBuilder.ts)) resolves the `OBSIDIAN_DAILY_PATH` setting. A folder value keeps the default `YYYY-MM-DD.md` filename; a value ending in `.md` is used as the complete note path, including any date placeholders.
 
 ### Error handling
 

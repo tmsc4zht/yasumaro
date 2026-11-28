@@ -90,10 +90,10 @@
     "message": "Daily Note Path"
   },
   "dailyNotePathPlaceholder": {
-    "message": "e.g. 092.Daily or raw/YYYY-MM"
+    "message": "e.g. 092.Daily or Journal/Note-YYYY-MM-DD.md"
   },
   "dailyNotePathHelp": {
-    "message": "YYYY / MM / DD are replaced with the current date (e.g. raw/YYYY-MM → raw/2026-09)"
+    "message": "A folder gets the default date filename; a path ending in .md uses its configured filename. YYYY / MM / DD are replaced with today's date"
   },
   "label_obsidian_host": {
     "message": "Obsidian Host"
